@@ -34,12 +34,14 @@ crossplan-jeju/
 | 상담 시간·시공 지역 | `contact.hours`, `contact.area` |
 | 첫 화면 문구·버튼 | `hero` |
 | 강점 4가지 | `strengths.items` |
+| 원스톱 공간 구축(철거·전기·바닥·도장·가구 연계) | `onestop` |
 | 시공 사례(강정 + 본사 갤러리) | `portfolio.featured`, `portfolio.gallery` |
 | 단가 안내 문구 | `products.priceNotice`, 각 제품의 `price`, `products.specs` |
-| 진행 절차 | `process.steps` |
+| 진행 절차(5단계) | `process.steps` |
 | 마지막 상담 문구 | `contactSection` |
 
 - 사진을 바꾸려면 `img/`에 파일을 넣고 `site-config.js`의 `image`/`src` 값만 파일명으로 바꾸면 됩니다.
+- `portfolio.featured`는 제주에서 직접 시공한 사례, `portfolio.gallery`는 크로스플랜 **본사**가 전국에 시공한 사례입니다(제주 시공 아님을 화면에 표기).
 - 단가 숫자는 각 제품의 `price: "실측 후 맞춤 견적"` 자리에 `"H2000 · W1000 기준 172,000원~"`처럼 넣으면 바로 표시됩니다.
 - 카카오톡 주소는 현재 잡부스웍스 채널(`http://pf.kakao.com/_tjuxfX`)로 연결돼 있습니다. 크로스플랜 제주점 전용 채널이 생기면 `contact.kakaoUrl`만 교체하면 됩니다.
 

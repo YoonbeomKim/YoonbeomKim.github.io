@@ -30,6 +30,16 @@
       '<svg viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.6v16.1a1 1 0 0 1-1.2 1L5 20V5.6a2 2 0 0 1 1.5-1.9l4-1A2 2 0 0 1 13 4.6Z"/></svg>',
     option:
       '<svg viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>',
+    hammer:
+      '<svg viewBox="0 0 24 24"><path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25a2 2 0 0 1-.58-1.38V7.7L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>',
+    bolt:
+      '<svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    layers:
+      '<svg viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+    roller:
+      '<svg viewBox="0 0 24 24"><rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/></svg>',
+    desk:
+      '<svg viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>',
     check:
       '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
     phone:
@@ -178,6 +188,49 @@
   }
 
   /* ---------------------------------------------------------------
+   * 3-2) 원스톱 공간 구축
+   * ------------------------------------------------------------- */
+  function renderOnestop() {
+    var o = CFG.onestop;
+    var root = qs("#onestop");
+    if (!root || !o) return;
+
+    var flowHtml = (o.flow || [])
+      .map(function (f, i) {
+        return '<li><span class="os-no">0' + (i + 1) + "</span>" + esc(f) + "</li>";
+      })
+      .join("");
+
+    var itemHtml = o.items
+      .map(function (it, i) {
+        return (
+          '<article class="strength-card">' +
+          '  <div class="strength-top">' + ic(it.icon) + '<span class="strength-no" aria-hidden="true">0' + (i + 1) + "</span></div>" +
+          "  <h3>" + esc(it.title) + "</h3>" +
+          "  <p>" + esc(it.text) + "</p>" +
+          (it.tag ? '<span class="tag">' + esc(it.tag) + "</span>" : "") +
+          "</article>"
+        );
+      })
+      .join("");
+
+    root.innerHTML =
+      '<div class="container">' +
+      '  <header class="section-head">' +
+      '    <p class="kicker">ONE-STOP SPACE</p>' +
+      '    <h2 class="section-title">' + esc(o.title) + "</h2>" +
+      '    <p class="section-sub">' + esc(o.subtitle) + "</p>" +
+      "  </header>" +
+      '  <ol class="onestop-flow" aria-label="원스톱 시공 순서">' + flowHtml + "</ol>" +
+      '  <div class="strengths-grid onestop-grid">' + itemHtml + "</div>" +
+      '  <p class="note">' + ic("info") + "<span>" + esc(o.note) + "</span></p>" +
+      (o.cta
+        ? '  <div class="onestop-cta"><a class="btn btn-primary btn-lg" href="' + esc(o.cta.href) + '">' + esc(o.cta.label) + ic("arrow") + "</a></div>"
+        : "") +
+      "</div>";
+  }
+
+  /* ---------------------------------------------------------------
    * 4) 시공 포트폴리오
    * ------------------------------------------------------------- */
   function renderPortfolio() {
@@ -202,10 +255,10 @@
       .map(function (g) {
         return (
           '<button type="button" class="gallery-card" data-lightbox' +
-          ' data-src="' + esc(g.image) + '" data-caption="' + esc(g.title + " — " + g.spec) + '"' +
-          ' aria-label="' + esc(g.title) + ' 사진 크게 보기">' +
+          ' data-src="' + esc(g.image) + '" data-caption="' + esc("크로스플랜 본사 시공 사례 — " + g.title + " / " + g.spec) + '"' +
+          ' aria-label="' + esc("크로스플랜 본사 시공 사례 " + g.title) + ' 사진 크게 보기">' +
           '  <span class="gallery-img">' +
-          '    <img src="' + esc(g.image) + '" alt="' + esc(g.title + " (" + g.spec + ")") + '"' +
+          '    <img src="' + esc(g.image) + '" alt="' + esc("크로스플랜 본사 시공 사례 — " + g.title + " (" + g.spec + ")") + '"' +
           (g.pos ? ' style="object-position:' + esc(g.pos) + '"' : "") + ">" +
           ic("expand", "photo-expand") +
           "  </span>" +
@@ -477,6 +530,7 @@
   renderStrengths();
   renderPortfolio();
   renderProducts();
+  renderOnestop();
   renderProcess();
   renderContact();
   renderFooter();
