@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://yoonbeomkim.github.io/works/sitemap.xml
+Sitemap: https://yoonbeomkim.github.io/crossplan-jeju/sitemap.xml
